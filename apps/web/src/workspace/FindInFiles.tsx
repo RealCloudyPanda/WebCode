@@ -36,7 +36,7 @@ export function FindInFiles({ doc, onOpen, onClose }: { doc: Y.Doc; onOpen: (pat
             </button>
           </li>
         ))}
-        {query && hits.length === 0 && <li className="muted find-none">No matches</li>}
+        {query && hits.length === 0 && <li className="muted find-none" role="status">No matches</li>}
       </ul>
     </section>
   );
