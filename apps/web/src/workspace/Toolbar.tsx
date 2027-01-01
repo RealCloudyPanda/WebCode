@@ -7,6 +7,7 @@ const LANGUAGES: Record<string, string> = {
   less: 'Less',
   sql: 'SQL',
   toml: 'TOML',
+  xml: 'XML', svg: 'SVG',
 };
 
 export function languageLabel(path: string | null): string {

@@ -17,3 +17,5 @@ test('labels theme.less', () => expect(languageLabel('theme.less')).toBe('Less')
 test('labels 001_init.sql', () => expect(languageLabel('001_init.sql')).toBe('SQL'));
 
 test('labels fly.toml', () => expect(languageLabel('fly.toml')).toBe('TOML'));
+
+test('labels logo.svg', () => expect(languageLabel('logo.svg')).toBe('SVG'));
