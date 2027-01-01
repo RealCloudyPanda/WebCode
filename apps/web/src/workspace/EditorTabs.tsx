@@ -10,7 +10,7 @@ export function EditorTabs({ tabs, active, onSelect, onClose }: Props) {
     <div className="tabs" role="tablist">
       {tabs.map((p) => (
         <div key={p} className={`tab${p === active ? ' on' : ''}`} role="presentation">
-          <button role="tab" aria-selected={p === active} className="tab-label" onClick={() => onSelect(p)}>
+          <button role="tab" aria-selected={p === active} className="tab-label" title={p} onClick={() => onSelect(p)}>
             {p.slice(p.lastIndexOf('/') + 1)}
           </button>
           <button className="tab-close" aria-label={`Close ${p}`} onClick={() => onClose(p)}>×</button>
