@@ -2,6 +2,7 @@ function friendlyMessage(status: number): string {
   if (status === 0 || status >= 500) return 'Something went wrong, try again';
   if (status === 401) return 'Please sign in again';
   if (status === 404) return 'That project no longer exists';
+  if (status === 403) return 'You do not have access to do that';
   return 'Request failed';
 }
 

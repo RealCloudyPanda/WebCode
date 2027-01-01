@@ -45,3 +45,7 @@ describe('api', () => {
     expect(net.message).toBe('Something went wrong, try again');
   });
 });
+
+it('explains a 403 response', () => {
+  expect(new ApiFailure(403, 'x').message).toBe('You do not have access to do that');
+});
