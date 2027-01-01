@@ -9,3 +9,5 @@ describe('languageLabel', () => {
     [null, 'Plain Text'],
   ])('%s is %s', (path, label) => expect(languageLabel(path)).toBe(label));
 });
+
+test('labels vite.config.mts', () => expect(languageLabel('vite.config.mts')).toBe('TypeScript'));
