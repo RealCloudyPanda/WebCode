@@ -7,6 +7,7 @@ const IGNORED_DIRS = new Set([
   '.next',
   '.cache',
   '.vite',
+  '.parcel-cache',
   '.svelte-kit',
   '.nuxt',
   '.output',

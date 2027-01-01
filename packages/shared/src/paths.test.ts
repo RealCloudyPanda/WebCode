@@ -40,3 +40,5 @@ test('ignores Turborepo output', () => expect(isIgnoredPath('apps/a/.turbo/x.log
 test('ignores Nuxt output', () => expect(isIgnoredPath('.nuxt/app.js')).toBe(true));
 
 test('ignores SvelteKit output', () => expect(isIgnoredPath('.svelte-kit/generated/root.js')).toBe(true));
+
+test('ignores Parcel output', () => expect(isIgnoredPath('.parcel-cache/data.mdb')).toBe(true));
