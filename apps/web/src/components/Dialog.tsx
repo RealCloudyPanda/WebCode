@@ -1,9 +1,14 @@
-import { useEffect, useId, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 
 type Props = { title: string; onClose: () => void; children: ReactNode };
 
 export function Dialog({ title, onClose, children }: Props) {
   const titleId = useId();
+  // Read during the first render, before an autoFocus field inside the dialog takes focus.
+  const [opener] = useState(() => document.activeElement);
+  useEffect(() => () => {
+    if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
+  }, [opener]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
