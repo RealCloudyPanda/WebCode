@@ -49,3 +49,7 @@ describe('api', () => {
 it('explains a 403 response', () => {
   expect(new ApiFailure(403, 'x').message).toBe('You do not have access to do that');
 });
+
+it('explains a 413 response', () => {
+  expect(new ApiFailure(413, 'x').message).toBe('That is too large for Webcode');
+});

@@ -3,6 +3,7 @@ function friendlyMessage(status: number): string {
   if (status === 401) return 'Please sign in again';
   if (status === 404) return 'That project no longer exists';
   if (status === 403) return 'You do not have access to do that';
+  if (status === 413) return 'That is too large for Webcode';
   return 'Request failed';
 }
 
