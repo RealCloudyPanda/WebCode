@@ -44,3 +44,5 @@ test('ignores SvelteKit output', () => expect(isIgnoredPath('.svelte-kit/generat
 test('ignores Parcel output', () => expect(isIgnoredPath('.parcel-cache/data.mdb')).toBe(true));
 
 test.each(['bun.lock', 'npm-shrinkwrap.json', 'yarn.lock'])('%s is a lockfile', (name) => expect(isLockfile(name)).toBe(true));
+
+test('an empty file is not binary', () => expect(isProbablyBinary(new Uint8Array())).toBe(false));
