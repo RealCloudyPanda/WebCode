@@ -17,7 +17,7 @@ export function Avatar({ userId, name, size = 28 }: Props) {
       />
     );
   }
-  const initial = (name.trim()[0] ?? '?').toUpperCase();
+  const initial = (Array.from(name.trim())[0] ?? '?').toUpperCase();
   return (
     <span className="avatar avatar-initial" style={{ ...style, background: pickColor(name) }} title={name}>
       {initial}
