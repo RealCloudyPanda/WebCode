@@ -20,6 +20,12 @@ const REQUIRED_IN_PROD = [
 
 const defaultWebDist = () => fileURLToPath(new URL('../../web/dist', import.meta.url))
 
+function parsePort(value: string | undefined): number {
+  const port = Number(value ?? 8080)
+  if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error(`Invalid PORT: ${value}`)
+  return port
+}
+
 export function loadConfig(env: Record<string, string | undefined> = process.env): Config {
   const isProd = env.NODE_ENV === 'production'
   if (isProd) {
@@ -33,7 +39,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     githubClientSecret: env.GITHUB_CLIENT_SECRET ?? '',
     sessionSecret: env.SESSION_SECRET ?? 'dev-session-secret-change-me',
     publicUrl: env.PUBLIC_URL ?? 'http://localhost:5173',
-    port: Number(env.PORT ?? 8080),
+    port: parsePort(env.PORT),
     webDistDir: env.WEB_DIST_DIR ?? defaultWebDist(),
     e2eTestLogin: env.E2E_TEST_LOGIN === '1',
     isProd,

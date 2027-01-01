@@ -45,3 +45,15 @@ describe('api', () => {
     expect(net.message).toBe('Something went wrong, try again');
   });
 });
+
+it('explains a 403 response', () => {
+  expect(new ApiFailure(403, 'x').message).toBe('You do not have access to do that');
+});
+
+it('explains a 413 response', () => {
+  expect(new ApiFailure(413, 'x').message).toBe('That is too large for Webcode');
+});
+
+it('explains a 429 response', () => {
+  expect(new ApiFailure(429, 'x').message).toBe('Too many requests, wait a moment and try again');
+});

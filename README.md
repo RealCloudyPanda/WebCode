@@ -58,7 +58,7 @@ Browser (React + Vite)                      Webcode server (single Node process)
 
 ```bash
 pnpm install
-# create .env.local with the variables below
+cp .env.example .env.local   # then fill in the variables below
 pnpm dev                     # server on :8080, web app on :5173
 ```
 

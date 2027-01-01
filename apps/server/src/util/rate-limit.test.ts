@@ -14,3 +14,10 @@ test('rate limiter keys are independent', () => {
   expect(l.hit('a', 1, 1000, 1)).toBe(false)
   expect(l.hit('b', 1, 1000, 1)).toBe(true)
 })
+
+test('expired keys are forgotten', () => {
+  const l = new RateLimiter()
+  l.hit('a', 5, 1000, 0)
+  l.hit('b', 5, 1000, 60_000)
+  expect(l.size).toBe(1)
+})

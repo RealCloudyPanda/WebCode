@@ -7,8 +7,13 @@ const IGNORED_DIRS = new Set([
   '.next',
   '.cache',
   '.vite',
+  '.parcel-cache',
+  '.svelte-kit',
+  '.nuxt',
+  '.output',
+  '.turbo',
 ]);
-const LOCKFILES = new Set(['package-lock.json', 'yarn.lock', 'pnpm-lock.yaml']);
+const LOCKFILES = new Set(['package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'npm-shrinkwrap.json']);
 
 /** Normalize a project-relative POSIX path; null if empty, absolute, contains `..` or NUL. */
 export function normalizePath(p: string): string | null {

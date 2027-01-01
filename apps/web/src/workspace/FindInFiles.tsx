@@ -10,6 +10,7 @@ export function searchFiles(files: Record<string, string>, query: string): Hit[]
   const hits: Hit[] = [];
   if (!q) return hits;
   for (const [path, content] of Object.entries(files).sort(([a], [b]) => (a < b ? -1 : 1))) {
+    if (hits.length >= MAX_HITS) break;
     const lines = content.split('\n');
     for (let i = 0; i < lines.length && hits.length < MAX_HITS; i++) {
       if (lines[i]!.toLowerCase().includes(q)) hits.push({ path, line: i + 1, text: lines[i]!.trim().slice(0, 120) });
@@ -35,7 +36,7 @@ export function FindInFiles({ doc, onOpen, onClose }: { doc: Y.Doc; onOpen: (pat
             </button>
           </li>
         ))}
-        {query && hits.length === 0 && <li className="muted find-none">No matches</li>}
+        {query && hits.length === 0 && <li className="muted find-none" role="status">No matches</li>}
       </ul>
     </section>
   );

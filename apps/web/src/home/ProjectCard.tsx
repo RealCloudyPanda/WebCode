@@ -29,8 +29,15 @@ export function ProjectCard({ project, onRename, onRemove }: Props) {
     const close = (e: MouseEvent) => {
       if (!ref.current?.contains(e.target as Node)) setMenuOpen(false);
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
     document.addEventListener('mousedown', close);
-    return () => document.removeEventListener('mousedown', close);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', onKey);
+    };
   }, [menuOpen]);
 
   function commitRename() {
@@ -48,7 +55,7 @@ export function ProjectCard({ project, onRename, onRemove }: Props) {
         <div className="meta">
           {renaming ? null : (
             <div className="t">
-              {project.starred && <span className="star" aria-label="Starred">★ </span>}
+              {project.starred && <span className="star" role="img" aria-label="Starred">★ </span>}
               {project.title}
             </div>
           )}
@@ -83,7 +90,7 @@ export function ProjectCard({ project, onRename, onRemove }: Props) {
           }}
         />
       )}
-      <button className="icon-btn more" aria-label="More actions" aria-haspopup="menu" onClick={() => setMenuOpen((o) => !o)}>
+      <button className="icon-btn more" aria-label="More actions" aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
         ⋮
       </button>
       {menuOpen && (
