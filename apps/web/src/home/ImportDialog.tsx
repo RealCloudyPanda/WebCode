@@ -30,7 +30,7 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
           <span>owner/repo or GitHub URL</span>
           <input className="input" value={value} autoFocus onChange={(e) => setValue(e.target.value)} />
         </label>
-        {error && <p className="error-text">{error}</p>}
+        {error && <p className="error-text" role="alert">{error}</p>}
         <div className="row-end">
           <button type="button" className="btn" onClick={onClose}>Cancel</button>
           <button type="submit" className="btn btn-primary" disabled={busy || !value.trim()}>
