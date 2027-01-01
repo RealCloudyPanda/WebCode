@@ -8,3 +8,7 @@ test('finds matches in any case, ordered by path, with line numbers', () => {
     { path: 'b.ts', line: 2, text: 'Hello' },
   ]);
 });
+
+test('returns at most 200 matches', () => {
+  expect(searchFiles({ 'a.ts': 'x\n'.repeat(150), 'b.ts': 'x\n'.repeat(150) }, 'x')).toHaveLength(200);
+});
