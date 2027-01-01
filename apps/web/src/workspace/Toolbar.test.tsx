@@ -11,3 +11,5 @@ describe('languageLabel', () => {
 });
 
 test('labels vite.config.mts', () => expect(languageLabel('vite.config.mts')).toBe('TypeScript'));
+
+test('labels theme.less', () => expect(languageLabel('theme.less')).toBe('Less'));
