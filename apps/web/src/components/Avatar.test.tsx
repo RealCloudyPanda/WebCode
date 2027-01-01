@@ -14,3 +14,8 @@ test('a failed image does not stick to the next user', () => {
   rerender(<Avatar userId="u2" name="Ben" />);
   expect(screen.getByRole('img').getAttribute('src')).toBe('/api/avatar/u2');
 });
+
+test('shows a question mark for a blank name', () => {
+  render(<Avatar name="  " />);
+  expect(screen.getByText('?')).toBeTruthy();
+});
