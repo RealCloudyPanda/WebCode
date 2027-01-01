@@ -8,8 +8,8 @@ export function useToast(): ToastFn {
 }
 
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const [message, setMessage] = useState<string | null>(null);
-  const show = useCallback((m: string) => setMessage(m), []);
+  const [message, setMessage] = useState<{ text: string } | null>(null);
+  const show = useCallback((m: string) => setMessage({ text: m }), []);
   useEffect(() => {
     if (!message) return;
     const t = setTimeout(() => setMessage(null), 6000);
@@ -20,7 +20,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       {message && (
         <div className="toast" role="status">
-          {message}
+          {message.text}
         </div>
       )}
     </ToastContext.Provider>
