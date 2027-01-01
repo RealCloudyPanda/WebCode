@@ -55,7 +55,7 @@ export function ProjectCard({ project, onRename, onRemove }: Props) {
         <div className="meta">
           {renaming ? null : (
             <div className="t">
-              {project.starred && <span className="star" aria-label="Starred">★ </span>}
+              {project.starred && <span className="star" role="img" aria-label="Starred">★ </span>}
               {project.title}
             </div>
           )}

@@ -26,3 +26,8 @@ test('Escape closes the menu', () => {
   fireEvent.keyDown(document, { key: 'Escape' });
   expect(screen.queryByRole('menu')).toBeNull();
 });
+
+test('a starred project is announced', () => {
+  show();
+  expect(screen.getByRole('img', { name: 'Starred' })).toBeTruthy();
+});
