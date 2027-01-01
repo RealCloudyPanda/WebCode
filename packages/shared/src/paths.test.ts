@@ -38,3 +38,5 @@ test('isProbablyBinary', () => {
 test('ignores Turborepo output', () => expect(isIgnoredPath('apps/a/.turbo/x.log')).toBe(true));
 
 test('ignores Nuxt output', () => expect(isIgnoredPath('.nuxt/app.js')).toBe(true));
+
+test('ignores SvelteKit output', () => expect(isIgnoredPath('.svelte-kit/generated/root.js')).toBe(true));
