@@ -20,3 +20,7 @@ describe('loadConfig', () => {
     expect(c.databaseUrl).toBe('d')
   })
 })
+
+test.each(['abc', '70000', '80.5'])('rejects PORT=%s', (PORT) => {
+  expect(() => loadConfig({ PORT })).toThrow(/Invalid PORT/)
+})
