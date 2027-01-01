@@ -29,8 +29,15 @@ export function ProjectCard({ project, onRename, onRemove }: Props) {
     const close = (e: MouseEvent) => {
       if (!ref.current?.contains(e.target as Node)) setMenuOpen(false);
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
     document.addEventListener('mousedown', close);
-    return () => document.removeEventListener('mousedown', close);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', onKey);
+    };
   }, [menuOpen]);
 
   function commitRename() {

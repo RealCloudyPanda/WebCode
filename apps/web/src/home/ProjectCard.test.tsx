@@ -18,3 +18,11 @@ test('the menu button reports whether the menu is open', () => {
   fireEvent.click(more);
   expect(more.getAttribute('aria-expanded')).toBe('true');
 });
+
+test('Escape closes the menu', () => {
+  show();
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+  expect(screen.getByRole('menu')).toBeTruthy();
+  fireEvent.keyDown(document, { key: 'Escape' });
+  expect(screen.queryByRole('menu')).toBeNull();
+});
