@@ -24,3 +24,8 @@ describe('loadConfig', () => {
 test.each(['abc', '70000', '80.5'])('rejects PORT=%s', (PORT) => {
   expect(() => loadConfig({ PORT })).toThrow(/Invalid PORT/)
 })
+
+test('uses DATABASE_URL for migrations when no direct URL is set', () => {
+  expect(loadConfig({ DATABASE_URL: 'pooled' }).databaseUrlDirect).toBe('pooled')
+  expect(loadConfig({ DATABASE_URL: 'pooled', DATABASE_URL_UNPOOLED: 'direct' }).databaseUrlDirect).toBe('direct')
+})
