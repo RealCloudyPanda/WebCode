@@ -6,6 +6,7 @@ const LANGUAGES: Record<string, string> = {
   mts: 'TypeScript', cts: 'TypeScript',
   less: 'Less',
   sql: 'SQL',
+  toml: 'TOML',
 };
 
 export function languageLabel(path: string | null): string {
