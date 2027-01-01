@@ -83,7 +83,7 @@ export function ProjectCard({ project, onRename, onRemove }: Props) {
           }}
         />
       )}
-      <button className="icon-btn more" aria-label="More actions" aria-haspopup="menu" onClick={() => setMenuOpen((o) => !o)}>
+      <button className="icon-btn more" aria-label="More actions" aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
         ⋮
       </button>
       {menuOpen && (
