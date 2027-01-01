@@ -31,3 +31,8 @@ test('a starred project is announced', () => {
   show();
   expect(screen.getByRole('img', { name: 'Starred' })).toBeTruthy();
 });
+
+test('shows the live count while people are connected', () => {
+  show({ liveCount: 2 });
+  expect(screen.getByText('2 here now')).toBeTruthy();
+});
