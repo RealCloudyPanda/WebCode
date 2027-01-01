@@ -12,3 +12,5 @@ test('finds matches in any case, ordered by path, with line numbers', () => {
 test('returns at most 200 matches', () => {
   expect(searchFiles({ 'a.ts': 'x\n'.repeat(150), 'b.ts': 'x\n'.repeat(150) }, 'x')).toHaveLength(200);
 });
+
+test('an empty query has no matches', () => expect(searchFiles({ 'a.ts': 'x' }, '')).toEqual([]));
