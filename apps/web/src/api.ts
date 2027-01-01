@@ -4,6 +4,7 @@ function friendlyMessage(status: number): string {
   if (status === 404) return 'That project no longer exists';
   if (status === 403) return 'You do not have access to do that';
   if (status === 413) return 'That is too large for Webcode';
+  if (status === 429) return 'Too many requests, wait a moment and try again';
   return 'Request failed';
 }
 
