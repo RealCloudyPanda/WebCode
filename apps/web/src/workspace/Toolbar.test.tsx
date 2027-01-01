@@ -1,0 +1,11 @@
+import { describe, expect, test } from 'vitest';
+import { languageLabel } from './Toolbar';
+
+describe('languageLabel', () => {
+  test.each([
+    ['src/App.tsx', 'TypeScript React'],
+    ['README.MD', 'Markdown'],
+    ['LICENSE', 'Plain Text'],
+    [null, 'Plain Text'],
+  ])('%s is %s', (path, label) => expect(languageLabel(path)).toBe(label));
+});
