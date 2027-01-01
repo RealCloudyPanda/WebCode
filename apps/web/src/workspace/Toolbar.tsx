@@ -5,6 +5,7 @@ const LANGUAGES: Record<string, string> = {
   json: 'JSON', css: 'CSS', scss: 'SCSS', html: 'HTML', md: 'Markdown', py: 'Python', yml: 'YAML', yaml: 'YAML', sh: 'Shell',
   mts: 'TypeScript', cts: 'TypeScript',
   less: 'Less',
+  sql: 'SQL',
 };
 
 export function languageLabel(path: string | null): string {

@@ -13,3 +13,5 @@ describe('languageLabel', () => {
 test('labels vite.config.mts', () => expect(languageLabel('vite.config.mts')).toBe('TypeScript'));
 
 test('labels theme.less', () => expect(languageLabel('theme.less')).toBe('Less'));
+
+test('labels 001_init.sql', () => expect(languageLabel('001_init.sql')).toBe('SQL'));
