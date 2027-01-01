@@ -34,3 +34,5 @@ test('isProbablyBinary', () => {
   expect(isProbablyBinary(new Uint8Array([0x61, 0x00]))).toBe(true);
   expect(isProbablyBinary(new Uint8Array([0xff, 0xfe, 0x41]))).toBe(true);
 });
+
+test('ignores Turborepo output', () => expect(isIgnoredPath('apps/a/.turbo/x.log')).toBe(true));

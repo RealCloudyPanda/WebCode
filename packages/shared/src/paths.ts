@@ -7,6 +7,7 @@ const IGNORED_DIRS = new Set([
   '.next',
   '.cache',
   '.vite',
+  '.turbo',
 ]);
 const LOCKFILES = new Set(['package-lock.json', 'yarn.lock', 'pnpm-lock.yaml']);
 
